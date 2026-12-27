@@ -1,0 +1,330 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QRL Lab · Encoding workbench</title><style>:root{--ink:#162441;--muted:#596983;--line:#dce3ed;--teal:#087869;--purple:#6251cb}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f5f7fb;font:14px/1.5 "Segoe UI",Arial,sans-serif}header{background:white;border-bottom:1px solid var(--line)}.wrap{max-width:1390px;margin:auto;padding:0 4%}.top,.brand,nav,.title,.row,h2,.between{display:flex;align-items:center;gap:14px}.top{height:72px;gap:54px}.brand{font-size:22px;letter-spacing:-1px;gap:9px}.brand svg{color:var(--purple)}nav button,.link{border:none;background:none;color:var(--muted)}nav button{height:72px;border-radius:0}nav .on{color:var(--purple);border-bottom:3px solid}.local,.badge{margin-left:auto;border-radius:16px;font-size:12px;color:var(--teal);padding:5px 12px;background:#e1f5ee;font-weight:600}.title,.between{justify-content:space-between}.title{margin:34px 0 26px}small{font-size:11px;letter-spacing:1.35px;color:var(--purple);font-weight:700}h1{font-size:34px;line-height:1.2;letter-spacing:-1.3px;margin:6px 0}p{margin:4px 0;color:var(--muted)}button,input,select{font:inherit;color:inherit}button,select,input[type=number]{background:white;border:1px solid var(--line);padding:10px 13px;border-radius:8px}button,summary,.drop,select{cursor:pointer}button{font-weight:600}button:hover,.drop:hover,.drag{background:#eeebff!important;color:#4735a4!important}button:disabled{opacity:.5;cursor:default}.layout{display:grid;grid-template-columns:292px minmax(0,1fr);gap:22px}.card{background:white;border-radius:15px;border:1px solid var(--line);padding:22px;box-shadow:0 2px 4px #22335503;min-width:0}aside .card{padding:19px}h2{font-size:17px;margin:0 0 15px;gap:9px;letter-spacing:-.3px}i{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:#edeaff;color:var(--purple);font:600 13px Arial}aside h2:not(:first-child){margin-top:19px;border-top:1px solid var(--line);padding-top:18px}.drop{display:grid;text-align:center;padding:18px 4px;border:1px dashed #ab9ee5;border-radius:9px;background:#faf9ff;color:var(--purple);gap:4px}.drop span,aside p,#explain,.dim{font-size:12px;color:var(--muted)}.drop input{position:absolute;opacity:0;width:1px}.drop:focus-within{outline:2px solid}label{display:block;margin-top:13px;font-size:13px;font-weight:600}select,input[type=number]{width:100%;margin-top:5px;padding:9px 6px;font-weight:400}#name{margin-top:14px;font-weight:600;overflow-wrap:anywhere}.link{padding:1px 0;color:var(--purple);font-size:13px}details{margin:12px 0;font-size:13px}summary{font-weight:600}#checks{max-height:210px;overflow:auto}#checks label{margin:6px 0;font-weight:400;overflow-wrap:anywhere}#explain{padding:9px 0}#run{background:var(--purple);color:white;width:100%;border:none;padding:13px}#error{color:#a02c26;margin-top:6px}#results{display:flex;flex-direction:column;gap:17px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.stats .card{padding:17px 19px}.metric{font-size:26px;font-weight:650;letter-spacing:-.9px;margin:7px 0 1px;overflow-wrap:anywhere}.stats b{color:var(--muted);font-size:13px}.between h2{margin:0}.row{display:grid;grid-template-columns:138px 1fr 70px;margin:15px 0;font-size:13px;gap:12px}.row strong{text-align:right}.track{border-radius:5px;background:#f0f2f7;height:14px;overflow:hidden}.bar{height:100%;border-radius:4px;background:#a9b5d1}.lead{background:var(--purple)}.control{background:#26a594}.split{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}.insight{padding:14px 16px;background:#f2f1ff;border-radius:9px;font-size:13px;line-height:1.6;margin-top:18px}.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin:9px 0}.legend span:before{content:"";background:var(--col);display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}.chart{display:block;width:100%;margin-top:8px}.matrix{display:grid;gap:4px;margin:14px auto;max-width:340px;align-items:center}.cell{text-align:center;padding:10px 1px;font-size:12px;border-radius:5px}.axis{text-align:center;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px;text-align:left}th,td{padding:10px 12px;border-bottom:1px solid var(--line)}th{background:#f5f7fb}dialog{border:none;border-radius:16px;width:min(820px,95vw);color:inherit;padding:25px}dialog::backdrop{background:#13214270}#close{float:right}#manual{max-width:920px;margin:30px auto}#manual .card{margin:14px 0}footer{padding:30px 0;color:var(--muted);font-size:12px}.warn{color:#964817;background:#fff4e7;padding:12px;border-radius:8px}.empty{padding:42px 20px}.empty h2{margin-top:12px}a{color:var(--purple)}
+@media(max-width:1000px){.layout{grid-template-columns:255px minmax(0,1fr)}.split{grid-template-columns:1fr}.stats{gap:5px}.stats .card{padding:10px}.metric{font-size:20px}.wrap{padding:0 2%}}
+@media(max-width:740px){.layout{grid-template-columns:1fr}.top{gap:8px;justify-content:space-between}.local{display:none}.title{margin:18px 0;flex-wrap:wrap}.wrap{padding:0 4%}h1{font-size:28px}.row{grid-template-columns:105px 1fr 58px;gap:5px;font-size:12px}.card{padding:15px}.brand{font-size:18px}nav{gap:0}nav button{padding:7px;font-size:12px}.stats .card{padding:9px}.metric{font-size:18px}.badge{font-size:10px}.between{flex-wrap:wrap}}
+@media print{header,aside,button,footer{display:none}.layout,.split,#results{display:block}.card{break-inside:avoid;margin-bottom:12px}*{print-color-adjust:exact}}
+#batch{width:100%;margin-top:9px;color:var(--purple)}.legend span{margin-right:6px}#results>.card,#results>.stats{margin-top:3px}.brand svg{margin-right:4px}#results .card{overflow-wrap:anywhere}
+</style></head>
+<body><header><div class="wrap top"><strong class="brand"><svg viewBox="0 0 40 40" width="37" height="37" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="20" cy="20" rx="18" ry="8" transform="rotate(48 20 20)"/><ellipse cx="20" cy="20" rx="18" ry="8" transform="rotate(-48 20 20)"/><circle cx="20" cy="20" r="3" fill="currentColor"/></svg> QRL Lab</strong><nav><button id="work" class="on">Workbench</button><button id="guide">Method guide</button></nav><span class="local">● &nbsp; Local session</span></div></header>
+<main class="wrap"><div id="desk"><section class="title"><div><small>QUANTUM REINFORCEMENT LEARNING</small><h1>Encoding workbench</h1><p>Explore your data, compare state encodings and test policy transfer.</p></div><button id="save" disabled>↓ &nbsp; Export results</button></section>
+<div class="layout"><aside>
+<div class="card"><h2><i>1</i> Dataset</h2>
+<label id="drop" class="drop"><b>↑ &nbsp; Upload CSV</b><span>or drop a file here · 10 MB max</span><input id="file" type="file" accept=".csv,.tsv,.txt"></label>
+<label>Try an example<select id="demo"><option value="binary">Sensor drift · classification</option><option value="rl">Stock control · sequential RL</option><option value="reg">Energy demand · regression</option><option value="raw">Sensor readings · unlabeled</option><option value="custom" disabled>Custom file</option></select></label>
+<div id="name"></div><button id="preview" class="link">Preview rows ↗</button>
+<h2><i>2</i> Experiment</h2>
+<label>Task<select id="task"><option value="class">Classification</option><option value="reg">Regression</option><option value="raw">Unlabeled geometry</option><option value="rl">Finite-state RL</option></select></label>
+<div id="roles"></div>
+<details id="features"><summary>Input features</summary><div id="checks"></div></details>
+<p id="note"></p><label>Algorithm<select id="method"></select></label><div id="explain"></div>
+<details><summary>Experiment settings</summary><label>Source share (%)<input id="share" type="number" min="20" max="65" value="40"></label><label>Random seed<input id="seed" type="number" min="1" max="99999" value="42"></label><label id="shuffleLabel"><input type="checkbox" id="shuffle"> Shuffle before splitting</label><p>Keep the original order for drift and time-series data. The first block is the source.</p></details>
+<button id="run">Run experiment &nbsp; →</button><button id="batch">Compare algorithms</button><div id="error" role="alert"></div></div></aside>
+<section id="results" aria-live="polite"></section></div></div>
+<section id="manual" hidden></section>
+<footer>QRL Lab &nbsp; / &nbsp; Offline research prototype &nbsp; · &nbsp; Statevector simulation &nbsp; · &nbsp; No network requests</footer></main>
+<dialog id="modal"><button id="close">Close ×</button><div id="content"></div></dialog>
+<script>'use strict';
+const Lab=(()=>{
+const methods={
+ compare:['Encoding comparison','Fit an independent source readout for each map. Compare on the same held-out rows.'],
+ fixed:['Fixed encoding','Keep the chosen map and its fitted readout unchanged.'],
+ periodic:['Periodic switching','Alternate amplitude and angle every 12 test rows with a frozen readout.'],
+ random:['Random switching','Choose amplitude or angle per 12-row block with a seeded coin flip.'],
+ pade:['PADE · alignment','Choose by task skill and source agreement, then distill the amplitude scores into a new readout.'],
+ tia:['DSVS + TIA · probe gaps','Compare raw, quantum-state and measured features. Test a replacement only if the state probe trails raw features.'],
+ v2:['V2 · gradual correction','Move toward healthy feature scaling in six steps with an action KL or score-change cap.'],
+ v3:['V3 · data-driven selection','Use scale shift and correlation to shortlist maps and validate task skill.'],
+ v4:['V4 · prediction screen','Compare fixed-map task predictors on the screening block and confirm on validation.'],
+ v5:['V5 · virtual update','Use a temporary gradient step on the readout to rank alternatives. Discard temporary weights.'],
+ b:['V5-B · scale correction','Evaluate continuous scale corrections on the frozen source actor.'],
+ c:['V5-C · healthy reference','Restore source moments or covariance using the source block as the healthy reference.'],
+ d:['V5-D · combined search','Combine scale repair, covariance alignment and structural map candidates.'],
+ e:['V5-E · frozen transfer','Screen input transforms and quantum maps. Prefer simple corrections and require validation and audit gains.'],
+ geom:['Quantum geometry','Compare fidelity, effective rank and distance alignment without using outcomes.']
+};
+const maps=['Amplitude','Angle','Scaled angle','Permuted','Hybrid','Re-upload','IQP','Controlled RY'];
+const sum=a=>a.reduce((v,w)=>v+w,0), mean=a=>sum(a)/a.length, dot=(a,b)=>sum(a.map((v,i)=>v*b[i])),range=n=>Array.from({length:n},(_,i)=>i);
+function std(a){let m=mean(a);return Math.sqrt(mean(a.map(v=>(v-m)**2)))}
+function corr(a,b){let m=mean(a),n=mean(b);return mean(a.map((v,i)=>(v-m)*(b[i]-n)))/(std(a)*std(b)||1)}
+function rng(seed){return ()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)}
+function parse(text){
+ text=text.replace(/^\uFEFF/,'');let h=text.split(/\r?\n/)[0],del=[',',';','\t'].sort((a,b)=>h.split(b).length-h.split(a).length)[0];
+ let all=[],row=[],q=false,s='';
+ for(let i=0;i<=text.length;i++){let c=text[i]??'\n';
+ if(c==='"'){if(q&&text[i+1]==='"'){s+='"';i++}else q=!q}
+ else if(!q&&(c===del||c==='\n'||c==='\r')){row.push(s.trim());s='';if(c!==del){if(row.some(Boolean))all.push(row);row=[]}}
+ else s+=c}
+ if(q)throw Error('Unclosed quotation mark in file.');
+ let cols=all.shift()||[];
+ if(!cols.length||cols.some(x=>!x)||new Set(cols).size!==cols.length||cols.length>300)throw Error('Use 1–300 unique, nonempty column headers.');
+ if(all.some(r=>r.length!==cols.length))throw Error('Rows have unequal column counts. Check your delimiter and quotes.');
+ if(all.length<20||all.length>100000)throw Error('Use between 20 and 100,000 data rows.');
+ return {cols,rows:all}
+}
+function sample(kind){
+ let r=rng(313),t=[],k=3;
+ for(let i=0;i<1200;i++){
+ let x=range(4).map(()=>2*r()-1),[a,b,c,d]=x,shift=i>=480;
+ if(kind==='rl'){k=Math.floor(r()*7);let action=+(r()>.5),next=Math.min(6,Math.max(0,k+action*2-(r()<.65?1:0)));
+ t.push([k,action,1-Math.abs(next-3)*.28-.05*action,next,(k-3)*(shift?-2:1),(k-3)**2/9]);k=next;continue}
+ if(shift)x=[a*4+2,b*.6-.25,c,d];
+ t.push([...x,...(kind==='raw'?[]:[kind==='reg'?50+12*a+6*b-3*c: +(a+.55*b-.25*c>0)])])}
+ return (kind==='rl'?'state,action,reward,next_state,level,pressure':'temperature,load,flow,vibration'+(kind==='raw'?'':kind==='reg'?',demand':',label'))+'\n'+t.map(a=>a.map(v=>+v.toFixed(5)).join(',')).join('\n')
+}
+function stats(xs){let a=xs[0].map((_,i)=>xs.map(x=>x[i]));return {mu:a.map(mean),s:a.map(v=>std(v)||1),C:a.map(v=>a.map(w=>corr(v,w)))}}
+function scale(x,p){return x.map((v,j)=>(v-p.mu[j])/p.s[j])}
+function rot(s,j,t,ctrl=-1){let c=Math.cos(t/2),b=Math.sin(t/2);for(let i=0;i<16;i++)if(!(i>>j&1)&&(ctrl<0||i>>ctrl&1)){let h=i|1<<j,v=s[i];s[i]=c*v-b*s[h];s[h]=b*v+c*s[h]}}
+function ring(s){for(let j=0;j<4;j++){let b=1<<((j+1)%4);for(let k=0;k<16;k++)if((k>>j&1)&&!(k&b)){let v=s[k];s[k]=s[k+b];s[k+b]=v}}}
+function state(x,f){
+ let z=[...x,0,0,0,0].slice(0,4),s=Array(16).fill(0),im=Array(16).fill(0),t=z.map(v=>Math.PI*Math.tanh(v));s[0]=1;
+ if(f==='Permuted')t=[t[1],t[0],t[3],t[2]];
+ if(f==='IQP'){for(let i=0;i<16;i++){let a=t.map((v,j)=>i>>j&1?-v:v),p=(sum(a)+sum(a.slice(1).map((v,j)=>v*a[j]/Math.PI)))/2;s[i]=Math.cos(p)/4;im[i]=Math.sin(p)/4}}
+ else if(['Amplitude','Hybrid','Controlled RY'].includes(f)){let n=Math.sqrt(1+dot(z,z));s[0]=1/n;z.forEach((v,j)=>s[1<<j]=v/n);if(f==='Controlled RY')rot(s,1,t[1],0)}
+ else t.forEach((v,j)=>rot(s,j,f==='Scaled angle'?v*.5:v));
+ if(['Hybrid','Re-upload'].includes(f)){ring(s);t.forEach((v,j)=>rot(s,j,v/2))}
+ return [s,im]
+}
+function measure(pair){let m=[0,0,0,0];for(let a of pair){let v=a.slice();for(let l=0;l<2;l++){m.forEach((_,j)=>rot(v,j,.84*Math.sin(2*j+3*l+1)));ring(v)}
+ v.forEach((p,i)=>m.forEach((_,j)=>m[j]+=(i>>j&1?-1:1)*p*p))}
+ return m}
+function fidelity([a,b],[c,d]){return (dot(a,c)+dot(b,d))**2+(dot(a,d)-dot(b,c))**2}
+function geometry(xs){let X=range(Math.min(64,xs.length)).map(i=>xs[Math.floor(i*xs.length/Math.min(64,xs.length))]);return maps.map(name=>{
+ let states=X.map(x=>state(x,name)),a=[],b=[];
+ X.forEach((x,i)=>{for(let j=0;j<i;j++){a.push(Math.hypot(...x.map((v,k)=>v-X[j][k])));b.push(Math.sqrt(Math.max(0,1-fidelity(states[i],states[j]))))}});
+ let f=b.map(v=>1-v*v);return {name,score:corr(a,b),rank:X.length**2/(X.length+2*sum(f)),overlap:mean(f),collisions:mean(f.map((v,i)=>+(v>.99&&a[i]>1)))}
+})}
+function solve(A,b){
+ let M=A.map((a,i)=>a.concat(b[i])),n=A.length;
+ for(let i=0;i<n;i++){let k=i;for(let j=i+1;j<n;j++)if(Math.abs(M[j][i])>Math.abs(M[k][i]))k=j;
+ [M[i],M[k]]=[M[k],M[i]];let v=M[i][i];if(Math.abs(v)<1e-13)throw Error('Ill-conditioned model. Check constant columns.');
+ M[i]=M[i].map(x=>x/v);for(let j=0;j<n;j++)if(i!==j){v=M[j][i];for(let l=i;l<M[j].length;l++)M[j][l]-=v*M[i][l]}}
+ return M.map(a=>a.slice(n))
+}
+const arg=a=>a.indexOf(Math.max(...a));
+function ridge(X,Y){let D=X[0].length,K=Y[0].length,A=range(D).map(()=>Array(D).fill(0)),B=range(D).map(()=>Array(K).fill(0));
+ X.forEach((x,n)=>x.forEach((v,i)=>{x.forEach((w,j)=>A[i][j]+=v*w);Y[n].forEach((w,j)=>B[i][j]+=v*w)}));
+ A.forEach((a,i)=>a[i]+=i?.001*X.length:1e-7);return solve(A,B)}
+const predict=(x,W)=>W[0].map((_,j)=>sum(x.map((v,i)=>v*W[i][j])));
+function model(rows,ids,actions){
+ let n=ids.length,k=actions.length,L=range(n).map(()=>range(k).map(()=>({n:0,r:0,p:Array(n).fill(0)}))),xs=Array(n),floor=Math.min(...rows.map(r=>r.reward));
+ rows.forEach(r=>{let i=ids.indexOf(r.id),c=L[i][actions.indexOf(r.y)];c.n++;c.r+=r.reward;c.p[ids.indexOf(r.next)]++;xs[i]=r.x});
+ if(xs.includes(undefined))throw Error('Each source and target block must contain every state as a current state. Use more transitions or fewer states.');
+ let seen=0;L.forEach((l,i)=>l.forEach(c=>{if(c.n){seen++;c.r/=c.n;c.p=c.p.map(p=>p/c.n)}else{c.p[i]=1;c.r=floor}}));
+ let val=Array(n).fill(0),q;for(let t=0;t<300;t++){q=L.map(l=>l.map(c=>c.r+.95*dot(c.p,val)));val=q.map(a=>Math.max(...a))}
+ function evaluate(policy){let P=L.map((l,i)=>l[policy[i]]);return .05*mean(solve(P.map((c,i)=>c.p.map((p,j)=>+(i===j)-.95*p)),P.map(c=>[c.r])).flat())}
+ return {xs,L,q,seen,total:n*k,evaluate,optimal:.05*mean(val)}
+}
+function whiten(C){let L=C.map(a=>a.map(()=>0));for(let i=0;i<L.length;i++)for(let j=0;j<=i;j++){let a=C[i][j]-dot(L[i],L[j]);L[i][j]=i===j?Math.sqrt(Math.max(a,0)+.01):a/L[j][j]}return L}
+function run(data,c){
+ let random=rng(c.seed),rl=c.task==='rl',raw=c.task==='raw',reg=c.task==='reg',mode=c.method;
+ let rows=[],F=c.features;
+ if(!F.length||F.length>4)throw Error('Choose 1–4 numeric inputs. Keep labels and future information out of the features.');
+ for(let a of data.rows){
+ if([...F,...Object.values(c.roles)].some(i=>!a[i]?.trim()))continue;
+ let x=F.map(i=>Number(a[i])),r={x,y:a[c.roles.target]};
+ if(!x.every(Number.isFinite))continue;
+ if(reg){r.y=Number(r.y);if(!Number.isFinite(r.y))continue}
+ if(rl){r.id=a[c.roles.state];r.next=a[c.roles.next];r.reward=Number(a[c.roles.reward]);if(!Number.isFinite(r.reward))continue}
+ rows.push(r)}
+ if(rows.length<(raw?20:100))throw Error('Too few complete numeric rows. Need '+(raw?20:100)+' or more. Check column roles.');
+ if(c.shuffle&&!rl)for(let i=rows.length-1;i;i--){let j=Math.floor(random()*(i+1));[rows[i],rows[j]]=[rows[j],rows[i]]}
+ let n=rows.length,cut=Math.floor(n*c.share/100),b=Math.floor((n-cut)/4);
+ let blocks=[rows.slice(0,cut),...range(4).map(i=>rows.slice(cut+i*b,i===3?n:cut+(i+1)*b))];
+ let [src,S,V,A,T]=blocks,base=stats(src.map(r=>r.x));
+ rows.forEach(r=>r.x=scale(r.x,base));
+ let drift=stats(S.map(r=>r.x)),out={config:c,columns:data.cols,labels:F.map(i=>data.cols[i]),used:n,removed:data.rows.length-n,sizes:blocks.map(x=>x.length),base,drift,geometry:geometry(S.map(r=>r.x)),logs:[]};
+ if(raw)return {...out,scores:out.geometry,metric:'Distance alignment'};
+ let classes=reg?[]:[...new Set(src.map(r=>r.y))],K=reg?1:classes.length;
+ if(!reg&&(K<2||K>12||rows.some(r=>!classes.includes(r.y))))throw Error('Use 2–12 classes/actions, all represented in the source. For continuous outcomes select regression.');
+ let ids=rl?[...new Set(rows.flatMap(r=>[r.id,r.next]))]:[];
+ if(rl&&(ids.length>50||ids.length<2))throw Error('Finite RL supports 2–50 distinct states. Use discrete identifiers.');
+ if(rl){blocks.forEach(B=>{let seen=new Map;for(let r of B){let prev=seen.get(r.id);if(prev&&prev.some((v,i)=>Math.abs(v-r.x[i])>1e-6))throw Error('Each state ID needs one consistent feature vector within each block. Exclude action, reward and time.');seen.set(r.id,r.x)}B.model=model(B,ids,classes)});
+ out.coverage=blocks.map(B=>[B.model.seen,B.model.total]);out.optimal=T.model.optimal;out.states=ids}
+ let Y=r=>reg?[r.y]:range(K).map((_,i)=>+(classes[i]===r.y));
+ let trainX=rl?src.model.xs:src.map(r=>r.x),trainY=rl?src.model.q.map(q=>range(K).map(i=>+(i===arg(q)))):src.map(Y);
+ let id=x=>x,feat=(x,f)=>[1,...(f==='Classical'?x:f==='State probe'?state(x,'Amplitude')[0].slice(0,9).flatMap((v,i,a)=>a.slice(i).map(w=>v*w)):measure(state(x,f)))];
+ function fit(f,targets=trainY){return ridge(trainX.map(x=>feat(x,f)),targets)}
+ function candidate(name,f,W,tr=id){return {name,f,W,tr,fn:x=>predict(feat(tr(x),f),W)}}
+ function assess(p,B,details=false){
+ if(rl){let policy=B.model.xs.map(x=>arg(p.fn(x)));if(details)out.actions=policy.map(j=>classes[j]);return B.model.evaluate(policy)}
+ let v=B.map((r,i)=>{let a=p.fn(r.x,i);return reg?(a[0]-r.y)**2:+(classes[arg(a)]===r.y)});
+ if(details)out.observations=B.map((r,i)=>[r.y,reg?p.fn(r.x,i)[0]:classes[arg(p.fn(r.x,i))]]);
+ return reg?-Math.sqrt(mean(v)):mean(v)}
+ let W=fit('Amplitude'),orig=candidate('Frozen source','Amplitude',W),selected=orig,others=[];
+ function top(arr,B){return arr.map(p=>({p,s:assess(p,B)})).sort((a,b)=>b.s-a.s)}
+ let adjust=(a,center=true)=>x=>x.map((v,i)=>(v-(center?drift.mu[i]*a:0))/((1-a)+a*Math.max(.05,drift.s[i])));
+ let choices=[orig,...[.25,.5,.75,1].flatMap(a=>[false,true].map(k=>candidate((k?'Align ':'Scale ')+a,'Amplitude',W,adjust(a,k))))];
+ let norm=adjust(1),L=whiten(drift.C),H=whiten(base.C);
+ choices.push(candidate('Covariance','Amplitude',W,x=>{let z=norm(x),y=z.map(()=>0);y.forEach((_,i)=>y[i]=(z[i]-dot(L[i],y))/L[i][i]);return H.map(h=>dot(h,y))}));
+ for(let i=0;i<F.length;i++){
+ choices.push(candidate('Flip '+(i+1),'Amplitude',W,x=>norm(x).map((v,j)=>j===i?-v:v)));
+ for(let j=0;j<i;j++){
+ choices.push(candidate('Swap '+(j+1)+'↔'+(i+1),'Amplitude',W,x=>{let y=norm(x);[y[i],y[j]]=[y[j],y[i]];return y}));
+ choices.push(candidate('Product '+(j+1)+'×'+(i+1),'Amplitude',W,x=>{let y=norm(x);y[i]*=y[j];return y}))}}
+ function audited(p){
+ let val=assess(p,V)-assess(orig,V),audit=assess(p,A)-assess(orig,A),eps=reg?.003*(std(src.map(r=>r.y))||1):.003;
+ let ok=val>eps&&audit>eps;
+ out.logs.push({candidate:p.name,validationGain:val,auditGain:audit,threshold:eps,accepted:ok});
+ return ok?p:orig}
+ if(mode==='compare'||mode==='fixed'){
+ others=(mode==='fixed'?[c.map]:maps).map(f=>candidate(f,f,fit(f)));
+ selected=top(others,V)[0].p;
+ }else if(['periodic','random'].includes(mode)){
+ if(rl)throw Error('Switching schedules require ordered prediction rows.');
+ let plan=T.map((_,i)=>i%12===0?(mode==='random'?+(random()>.5):Math.floor(i/12)%2):0);
+ selected={name:methods[mode][0].split(' ')[0],fn:(x,i=0)=>predict(feat(x,plan[12*Math.floor(i/12)]?'Angle':'Amplitude'),W)}
+ }else if(mode==='v2'){
+ let xs=S.slice(0,256).map(r=>r.x),soft=a=>{let v=a.map(t=>Math.exp(t-Math.max(...a)));return v.map(t=>t/sum(v))};
+ for(let i=1;i<=6;i++){let p=candidate('Step '+i,'Amplitude',W,adjust(i/6));
+ let cost=mean(xs.map(x=>{let a=selected.fn(x),b=p.fn(x);if(reg)return ((a[0]-b[0])/(std(src.map(r=>r.y))||1))**2;
+ a=soft(a);b=soft(b);return sum(a.map((v,j)=>v*Math.log((v+1e-15)/(b[j]+1e-15))))}));
+ out.logs.push({step:i,cost});if(cost>.02)break;selected=p}
+ selected=audited(selected)
+ }else if(mode==='tia'){
+ let probes=['Classical','State probe','Amplitude'].map(f=>candidate(f,f,fit(f)));
+ out.probes=probes.map(p=>({name:p.name,score:assess(p,S)}));
+ if(out.probes[1].score<out.probes[0].score)selected=audited(top(choices,S)[0].p);
+ else out.logs.push({reason:'No raw-to-state skill deficit. Retained source.'})
+ }else if(['pade','v3','v4','v5'].includes(mode)){
+ let names=mode==='v3'?['Amplitude',...(drift.s.some(s=>s>1.5||s<.65)?['Scaled angle','Angle']:['Hybrid']),...(drift.C.some((a,i)=>a.some((v,j)=>i!==j&&Math.abs(v)>.55))?['Permuted']:['Controlled RY'])]:maps;
+ let pool=names.map(f=>candidate(f,f,f==='Amplitude'?W:fit(f,mode==='pade'?trainX.map(x=>orig.fn(x)):trainY)));
+ if(mode==='v5'){
+ let X=rl?S.model.xs:S.map(r=>r.x),Z=rl?S.model.q.map(q=>range(K).map(i=>+(i===arg(q)))):S.map(Y);
+ let virtual=pool.map(p=>{let temp=p.W.map(a=>a.slice());X.forEach((x,i)=>{let u=feat(x,p.f),a=p.fn(x);u.forEach((v,j)=>a.forEach((w,k)=>temp[j][k]-=.1*v*(w-Z[i][k])/X.length))});return candidate(p.name,p.f,temp)});
+ let best=top(virtual,V)[0].p;selected=audited(pool.find(p=>p.f===best.f))
+ }else{
+ let ranked=top(pool,S);
+ if(mode==='pade'){for(let a of ranked)a.s-=.1*mean(trainX.slice(0,128).map(x=>mean(a.p.fn(x).map((v,i)=>(v-orig.fn(x)[i])**2))));ranked.sort((a,b)=>b.s-a.s)}
+ selected=audited(top(ranked.slice(0,2).map(r=>r.p),V)[0].p)}
+ out.screened=pool.length
+ }else{
+ let pool=mode==='b'?choices.slice(0,9):mode==='c'?[orig,choices[8],choices[9]]:choices;
+ let ranked=top(pool,S),p=top(ranked.slice(0,8).map(a=>a.p),V)[0].p;
+ out.screened=pool.length;
+ if(mode==='e'||mode==='d'){
+ let structural=ranked.slice(0,mode==='e'?4:2).flatMap(({p})=>maps.slice(1).map(f=>candidate(f+' / '+p.name,f,W,p.tr)));
+ let q=top(top(structural,S).slice(0,8).map(a=>a.p),V)[0].p;
+ out.screened+=structural.length;
+ let delta=assess(q,V)-assess(p,V);out.logs.push({classical:p.name,structural:q.name,validationDifference:delta});
+ if(delta>.005*(reg?std(src.map(r=>r.y))||1:1))p=q}
+ selected=audited(p)}
+ out.selected=selected.name;out.classes=classes;out.metric=reg?'RMSE':rl?'Estimated discounted return':'Accuracy';
+ let display=v=>reg?-v:v;
+ out.scores=(others.length?others:[orig, ...selected===orig?[]:[selected]]).concat(candidate('Raw ridge','Classical',fit('Classical'))).map(p=>({name:p.name,score:display(assess(p,T))}));
+ out.score=display(assess(selected,T,true));out.baseline=display(assess(orig,T));out.gain=reg?out.baseline-out.score:out.score-out.baseline;
+ if(reg&&out.probes)out.probes.forEach(a=>a.score*=-1);
+ if(!rl){let chunk=Math.ceil(T.length/8);out.curve=[];for(let i=0;i<T.length;i+=chunk){
+ let a=T.slice(i,i+chunk);out.curve.push([display(assess({...selected,fn:(x,k)=>selected.fn(x,k+i)},a)),display(assess(orig,a))])}}
+ return out
+}
+return {parse,sample,methods,maps,run,state,measure,fidelity,model}
+})();
+if(typeof module!=='undefined')module.exports=Lab;
+</script><script>'use strict';
+const $=id=>document.getElementById(id),esc=a=>String(a).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),f=x=>Number(x).toFixed(3),pct=x=>(100*x).toFixed(1)+'%',opt=(v,n)=>'<option value="'+esc(v)+'">'+esc(n)+'</option>';
+let data,fileName,result,active=0;
+const roleMap={class:{target:'Class label'},reg:{target:'Numeric outcome'},raw:{},rl:{state:'State ID',target:'Action',reward:'Reward',next:'Next state ID'}};
+const hint={class:'Use class labels for a prediction experiment. Accuracy measures label agreement.',reg:'Choose a numeric outcome. A lower test RMSE is better.',rl:'Use discrete states with consistent numeric observations. Every block must cover each state.',raw:'No outcome required. Similarity and geometry cannot measure control quality.'};
+function dirty(){
+ result=null;active++;$('save').disabled=true;$('error').textContent='';
+ $('results').innerHTML='<div class="card empty"><small>CONFIGURATION CHANGED</small><h2>Ready to analyze '+esc(fileName)+'</h2><p>Confirm the column mapping, then select Run experiment.</p></div>'+profile()
+}
+function table(head,rows){return '<div class="scroll"><table><thead><tr>'+head.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function profile(){return '<div class="card"><h2>Dataset preview</h2>'+table(data.cols,data.rows.slice(0,6))+'</div>'}
+function fail(e){$('error').textContent=e.message;$('results').innerHTML='<div class="card warn">'+esc(e.message)+'</div>'+profile();$('save').disabled=true}
+function find(re){return data.cols.findIndex(x=>re.test(x.toLowerCase()))}
+function load(text,name,kind){
+ let parsed=Lab.parse(text);data=parsed;fileName=name;
+ $('name').innerHTML=esc(name)+'<p>'+data.rows.length.toLocaleString()+' rows · '+data.cols.length+' columns</p>';
+ let y=find(/^(label|class|target|outcome|y|demand|reward|price)$/);
+ $('task').value=kind||((find(/^action$/)>=0&&find(/^next_state$/)>=0&&find(/^reward$/)>=0)?'rl':y<0?'raw':new Set(data.rows.map(a=>a[y])).size>12?'reg':'class');
+ setTask();dirty()
+}
+function setTask(){
+ let task=$('task').value,rl=task==='rl',raw=task==='raw';
+ let patterns={target:rl?/^action$/:/^(label|target|class|y|outcome|demand|reward|price)$/,state:/^(state|state_id)$/,next:/^next[_ ]?state(_id)?$/,reward:/^reward$/};
+ $('roles').innerHTML=Object.entries(roleMap[task]).map(([k,n])=>'<label>'+n+'<select id="r'+k+'">'+data.cols.map((v,i)=>opt(i,v)).join('')+'</select></label>').join('');
+ Object.keys(roleMap[task]).forEach(k=>{let i=find(patterns[k]);$('r'+k).value=i<0?data.cols.length-1:i});
+ $('roles').onchange=features;$('note').textContent=hint[task];
+ $('method').innerHTML=Object.entries(Lab.methods).filter(([m])=>raw?m==='geom':m!=='geom'&&(!rl||!['random','periodic'].includes(m))).map(([m,a])=>opt(m,a[0])).join('');
+ $('batch').hidden=raw;$('method').value=raw?'geom':rl?'e':'compare';$('shuffle').checked=false;$('shuffleLabel').hidden=rl;
+ features();describe()
+}
+function roles(){return Object.fromEntries(Object.keys(roleMap[$('task').value]).map(k=>[k,+$('r'+k).value]))}
+function features(){
+ let used=Object.values(roles()),count=0;
+ $('checks').innerHTML=data.cols.map((v,i)=>{
+ if(used.includes(i))return '';
+ let a=data.rows.slice(0,500).map(r=>r[i]).filter(Boolean),num=a.length&&a.filter(t=>Number.isFinite(+t)).length/a.length>.8;
+ let ok=num&&!/^(id|index|timestamp|time|episode|step|next_|action$|reward$|state$|label$|target$)/i.test(v)&&count++<4;
+ return '<label><input type="checkbox" value="'+i+'" '+(ok?'checked':'')+(num?'':' disabled')+'> '+esc(v)+(num?'':' · nonnumeric')+'</label>'}).join('');
+ countFeatures()
+}
+function inputs(){return [...$('checks').querySelectorAll(':checked')].map(x=>+x.value)}
+function countFeatures(){$('features').querySelector('summary').textContent='Input features · '+inputs().length+' / 4'}
+function describe(){let m=$('method').value;$('explain').innerHTML=Lab.methods[m][1]+(m==='fixed'?'<select id="map" aria-label="Encoding">'+Lab.maps.map(x=>opt(x,x)).join('')+'</select>':'')}
+function demo(){let k=$('demo').value;load(Lab.sample(k),(k==='binary'?'class':k)+'.csv',k==='binary'?'class':k);run()}
+async function upload(file){if(!file)return;try{if(file.size>10485760)throw Error('Use a CSV no larger than 10 MB.');load(await file.text(),file.name);$('demo').value='custom';$('features').open=true}catch(e){dirty();fail(e)}finally{$('file').value=''}}
+function run(batch=false){
+ let c={file:fileName,task:$('task').value,method:$('method').value,features:inputs(),roles:roles(),share:+$('share').value,seed:+$('seed').value,shuffle:$('shuffle').checked,map:$('map')?.value};
+ let id=++active;$('error').textContent='';$('save').disabled=true;$('run').disabled=true;$('run').textContent='Computing…';
+ setTimeout(()=>{try{if(id!==active)return;
+ if(!$('share').checkValidity()||!$('seed').checkValidity()||!c.seed||!c.share)throw Error('Use a source share of 20–65 and seed of 1–99,999.');
+ if(new Set(Object.values(c.roles)).size!==Object.keys(c.roles).length)throw Error('Choose a different column for each role.');
+ result=Lab.run(data,c);
+ if(batch===true){
+ result.comparison=[];
+ for(let key of Object.keys(Lab.methods)){
+ if(['geom','fixed'].includes(key)||(c.task==='rl'&&['random','periodic'].includes(key)))continue;
+ let test=key===c.method?result:Lab.run(data,{...c,method:key});
+ result.comparison.push({method:Lab.methods[key][0],choice:test.selected,score:test.score,gain:test.gain});
+ }}
+ render(result);$('save').disabled=false
+ }catch(e){fail(e)}finally{$('run').disabled=false;$('run').textContent='Run experiment  →'}},30)
+}
+function legend(names){return '<div class="legend">'+names.map((v,i)=>'<span style="--col:'+['#6251cb','#26a594','#a9b5d1'][i]+'">'+esc(v)+'</span>').join('')+'</div>'}
+function line(curve,acc){
+ let lo=Math.min(0,...curve.flat()),hi=Math.max(acc?1:.01,...curve.flat()),Y=v=>130-109*(v-lo)/(hi-lo),X=i=>42+309*i/(curve.length-1);
+ return '<svg class="chart" viewBox="0 0 370 157" role="img" aria-label="Held-out scores by consecutive block">'+[0,.25,.5,.75,1].map(t=>{let v=lo+(hi-lo)*t;return '<path d="M42 '+Y(v)+'H351" stroke="#e5e9f1"/><text x="35" y="'+(Y(v)+4)+'" text-anchor="end" fill="#647287" font-size="10">'+(acc?Math.round(v*100)+'%':v.toPrecision(2))+'</text>'}).join('')+curve.map((_,i)=>'<text x="'+X(i)+'" y="150" text-anchor="middle" fill="#647287" font-size="10">'+(i+1)+'</text>').join('')+
+ [1,0].map(j=>{let col=j?'#26a594':'#6251cb';return '<polyline fill="none" stroke="'+col+'" stroke-width="2.5" '+(j?'':'stroke-dasharray="5 2"')+' points="'+curve.map((a,i)=>X(i)+','+Y(a[j])).join(' ')+'"/>'+curve.map((a,i)=>'<circle cx="'+X(i)+'" cy="'+Y(a[j])+'" r="3" fill="'+col+'"><title>'+f(a[j])+'</title></circle>').join('')}).join('')+'</svg>'
+}
+function matrix(r){let names=r.labels.map((v,i)=>'<div class="axis" title="'+esc(v)+'">F'+(i+1)+'</div>');
+ return '<div class="matrix" style="grid-template-columns:24px repeat('+names.length+',1fr)"><div></div>'+names.join('')+r.base.C.map((a,i)=>names[i]+a.map(v=>'<div class="cell" style="background:rgba('+(v<0?'220,104,64':'98,81,203')+','+(.06+.9*Math.abs(v))+');color:'+(Math.abs(v)>.65?'white':'#243759')+'">'+v.toFixed(2)+'</div>').join('')).join('')+'</div><p class="dim">'+r.labels.map((x,i)=>'F'+(i+1)+' '+esc(x)).join(' · ')+'</p>'}
+function render(r){
+ let {task,method}=r.config,raw=task==='raw',reg=task==='reg',rl=task==='rl',acc=task==='class',fmt=acc?pct:f;
+ let order=r.scores.slice().sort((a,b)=>(a.score-b.score)*(reg?1:-1)),high=Math.max(.00001,...order.map(a=>Math.abs(a.score))),lo=Math.min(0,...order.map(a=>a.score)),hi=Math.max(0,...order.map(a=>a.score)),span=hi-lo||1;
+ let selected=raw?order[0].name:r.selected;
+ let stats=[['Usable rows',r.used.toLocaleString(),r.removed+' excluded · '+r.labels.length+' features'],[raw?'Highest alignment':r.metric,raw?f(order[0].score):fmt(r.score),selected],[raw?'Effective rank':reg?'RMSE reduction':'Gain vs frozen',raw?order[0].rank.toFixed(2):(r.gain>0?'+':'')+(acc?(100*r.gain).toFixed(1)+' pp':f(r.gain)),raw?'For highest alignment':'Same held-out rows']];
+ let shift=r.drift.s.some(v=>v>1.5||v<.67)||r.drift.mu.some(v=>Math.abs(v)>.6);
+ let next=raw?null:method==='compare'?(shift?'b':'e'):'compare';
+ let insight=raw?'Distance alignment measures how closely quantum distances track standardized input distances. It cannot establish prediction accuracy or policy quality.':(method==='compare'?'Validation selected '+esc(selected)+'. ':'')+(r.gain>1e-8?'The selected approach improved on the frozen amplitude baseline. ':r.gain< -1e-8?'The frozen amplitude baseline performed better. ':'The score matched the frozen amplitude baseline. ')+(order[0].name==='Raw ridge'?'The classical control achieved the best displayed score. ':'')+(shift?'The screening block differs in scale or location from the source. ':'No large feature scale or mean change was detected. ')+(rl?'Return is estimated from logged transitions and assumes a continuing process. ':'');
+ let bars=order.map(a=>'<div class="row"><span>'+esc(a.name)+'</span><div class="track" style="position:relative"><div class="bar '+(a.name===selected?'lead':a.name==='Raw ridge'?'control':'')+'" style="position:absolute;left:'+100*(Math.min(0,a.score)-lo)/span+'%;width:'+100*Math.abs(a.score)/span+'%"></div><div style="position:absolute;left:'+(-100*lo/span)+'%;height:100%;border-left:1px solid #758197"></div></div><strong>'+fmt(a.score)+'</strong></div>').join('');
+ let html='<div class="between"><h2>'+esc(Lab.methods[method][0])+'</h2><span class="badge">'+($('demo').value!=='custom'?'Example data':'Your data')+'</span></div><div class="stats">'+stats.map(a=>'<div class="card"><b>'+esc(a[0])+'</b><div class="metric">'+esc(a[1])+'</div><p class="dim">'+esc(a[2])+'</p></div>').join('')+'</div>';
+ if(r.comparison){
+ let all=r.comparison,limit=Math.max(...all.map(a=>Math.abs(a.gain)),.00001);
+ html+='<div class="card"><h2>Algorithm comparison</h2><p class="dim">Change relative to frozen amplitude · positive values are better</p>'+all.map(a=>'<div class="row"><span>'+esc(a.method.split(' · ')[0])+'</span><div class="track" style="position:relative"><div class="bar" style="position:absolute;left:'+(50+Math.min(a.gain,0)*50/limit)+'%;width:'+Math.abs(a.gain)*50/limit+'%;background:'+(a.gain>=0?'#087869':'#cb643c')+'"></div><div style="width:1px;background:#8393ae;position:absolute;left:50%;height:100%"></div></div><strong>'+(acc?(100*a.gain).toFixed(1)+' pp':f(a.gain))+'</strong></div>').join('')+table(['Algorithm','Choice',r.metric],all.map(a=>[a.method,a.choice,fmt(a.score)]))+'<p class="dim">Same test rows for all methods. The top cards and details below describe the currently selected method. Use a new test set after comparing.</p></div>'}
+ html+='<div class="card"><div class="between"><h2>'+(raw?'Map geometry':'Held-out comparison')+'</h2><span class="dim">'+esc(r.metric)+' · '+(reg?'lower':'higher')+' is better</span></div>'+legend([raw?'Highest alignment':'Selected',...raw?[]:['Raw ridge']])+bars+'<div class="insight"><b>What the results suggest</b><br>'+insight+(next?'<br><button class="link" id="next">Try '+esc(Lab.methods[next][0])+' →</button>':'')+'</div></div>';
+ html+='<div class="split"><div class="card">'+(r.curve?'<h2>Test blocks</h2>'+legend(['Selected','Frozen amplitude'])+line(r.curve,acc)+'<p class="dim">Consecutive test groups · no training updates</p>':rl?'<h2>Transition coverage</h2>'+table(['Block','Pairs','Coverage'],r.coverage.map(([a,b],i)=>[['Source','Screen','Validate','Audit','Test'][i],a+'/'+b,pct(a/b)]))+'<p>Estimated test-model optimum '+f(r.optimal)+'</p>':'<h2>State diversity</h2>'+table(['Encoding','Rank','Fidelity'],r.geometry.map(g=>[g.name,f(g.rank),f(g.overlap)])))+'</div><div class="card"><h2>Source correlation</h2>'+matrix(r)+'</div></div>';
+ html+='<div class="card"><h2>Feature shift</h2>'+table(['Feature','Source mean','Source SD¹','Mean shift (SD)','Scale ratio¹'],r.labels.map((x,i)=>[x,f(r.base.mu[i]),f(r.base.s[i]),f(r.drift.mu[i]),f(r.drift.s[i])]))+'<p class="dim">Screening versus source. ¹ Constant features use a scale divisor of 1.</p></div>';
+ if(!raw)html+='<div class="card"><h2>Evaluation details</h2><p>Source / screen / validation / audit / test &nbsp; '+r.sizes.join(' / ')+'</p><p>Frozen amplitude on test · '+fmt(r.baseline)+'</p>'+(r.screened?'<p>Screened '+r.screened+' candidates</p>':'')+(r.probes?table(['Screening probe',r.metric],r.probes.map(a=>[a.name,fmt(a.score)])):'')+r.logs.map(a=>'<div class="insight">'+Object.entries(a).map(([k,v])=>esc(k.replace(/[A-Z]/g,l=>' '+l.toLowerCase()))+' <b>'+esc(typeof v==='number'?f(v):v)+'</b>').join(' · ')+'</div>').join('')+(rl?'<details><summary>Selected actions</summary>'+table(['State ID','Action'],r.states.map((s,i)=>[s,r.actions[i]]))+'</details>':'<details><summary>First 20 test predictions</summary>'+table(['Actual','Predicted'],r.observations.slice(0,20))+'</details>')+'</div>';
+ html+='<div class="card"><h2>Quantum geometry</h2>'+table(['Encoding','Alignment','Effective rank','Mean fidelity','Collision rate'],r.geometry.map(a=>[a.name,f(a.score),f(a.rank),f(a.overlap),pct(a.collisions)]))+'<p class="dim">Up to 64 screening rows. A collision means fidelity above 0.99 at standardized distance above 1.</p></div><p class="dim">Offline prototype · four simulated qubits with fixed circuit angles and ridge readout. See Method guide for differences from the paper. Reusing test results to tune settings makes comparisons exploratory.</p>';
+ $('results').innerHTML=html;if(next)$('next').onclick=()=>{$('method').value=next;describe();run()}
+}
+function modal(html){$('content').innerHTML=html;$('modal').showModal()}
+$('preview').onclick=()=>modal(profile());
+$('close').onclick=()=>$('modal').close();
+function download(name,bytes,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+$('save').onclick=()=>{
+ modal('<h2>Export results</h2><p>JSON includes settings, column names, scores and test predictions or actions. Keep it private if your data is sensitive.</p><br><button id="json">Full JSON</button> <button id="csv">Score table CSV</button> <button id="print">Print / PDF</button>');
+ $('json').onclick=()=>download('experiment.json',JSON.stringify(result,null,2),'application/json');
+ $('csv').onclick=()=>download('scores.csv','Method,'+result.metric+'\n'+(result.comparison||result.scores).map(a=>'"'+(a.method||a.name)+'",'+a.score).join('\n'),'text/csv');
+ $('print').onclick=()=>{$('modal').close();window.print()}
+};
+$('file').onchange=e=>upload(e.target.files[0]);$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('drag')};
+$('drop').ondragleave=()=>$('drop').classList.remove('drag');$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('drag');upload(e.dataTransfer.files[0])};
+$('task').onchange=setTask;$('method').onchange=describe;$('checks').onchange=countFeatures;
+document.querySelector('aside').addEventListener('change',e=>{if(!['file','demo'].includes(e.target.id))dirty()});
+$('batch').onclick=()=>run(true);$('run').onclick=()=>run();$('demo').onchange=demo;
+$('manual').innerHTML='<h1>Method guide</h1><p>Choose the question your data can answer.</p><div class="card"><h2>Choose a task</h2>'+Object.entries(hint).map(([k,v])=>'<p><b>'+({class:'Classification',reg:'Regression',raw:'Geometry',rl:'Finite-state RL'})[k]+'</b> · '+v+'</p>').join('')+'<p>Use 1–4 numeric features. The first 40% of rows fit the source. Remaining rows form equal screening, validation, audit and test blocks. No shuffling by default. Place healthy data first and changed data after it. Use independent trajectories for RL and avoid crossing episodes at split boundaries.</p></div><div class="card"><h2>What runs here</h2><p>These are offline teaching implementations. The website uses an exact four-qubit statevector, two fixed rotation and CNOT layers, and a ridge readout. The original V5-E Python studies, with learned gates and benchmark protocols, are included in the research folder. No PPO training, physical-device execution or guaranteed policy recovery takes place in this browser.</p></div>'+Object.values(Lab.methods).map(([a,b])=>'<div class="card"><h2>'+a+'</h2><p>'+b+'</p></div>').join('')+'<div class="card"><h2>Interpreting results</h2><p>Higher accuracy, lower RMSE and higher model-estimated discounted return are preferable. Logged data may miss actions, so estimates can be biased. Missing pairs receive the lowest observed reward and a self-loop. Compare against raw ridge before attributing any gain to the encoding. Distance alignment is descriptive only.</p></div>';
+for(let k of ['work','guide'])$(k).onclick=()=>{$('desk').hidden=k!=='work';$('manual').hidden=k==='work';$('guide').classList.toggle('on',k==='guide');$('work').classList.toggle('on',k==='work');window.scrollTo(0,0)};
+demo();
+</script></body></html>

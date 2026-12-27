@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QRL Lab · Encoding workbench</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="wrap top"><strong class="brand"><svg viewBox="0 0 40 40" width="37" height="37" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="20" cy="20" rx="18" ry="8" transform="rotate(48 20 20)"/><ellipse cx="20" cy="20" rx="18" ry="8" transform="rotate(-48 20 20)"/><circle cx="20" cy="20" r="3" fill="currentColor"/></svg> QRL Lab</strong><nav><button id="work" class="on">Workbench</button><button id="guide">Method guide</button></nav><span class="local">● &nbsp; Local session</span></div></header>
+<main class="wrap"><div id="desk"><section class="title"><div><small>QUANTUM REINFORCEMENT LEARNING</small><h1>Encoding workbench</h1><p>Explore your data, compare state encodings and test policy transfer.</p></div><button id="save" disabled>↓ &nbsp; Export results</button></section>
+<div class="layout"><aside>
+<div class="card"><h2><i>1</i> Dataset</h2>
+<label id="drop" class="drop"><b>↑ &nbsp; Upload CSV</b><span>or drop a file here · 10 MB max</span><input id="file" type="file" accept=".csv,.tsv,.txt"></label>
+<label>Try an example<select id="demo"><option value="binary">Sensor drift · classification</option><option value="rl">Stock control · sequential RL</option><option value="reg">Energy demand · regression</option><option value="raw">Sensor readings · unlabeled</option><option value="custom" disabled>Custom file</option></select></label>
+<div id="name"></div><button id="preview" class="link">Preview rows ↗</button>
+<h2><i>2</i> Experiment</h2>
+<label>Task<select id="task"><option value="class">Classification</option><option value="reg">Regression</option><option value="raw">Unlabeled geometry</option><option value="rl">Finite-state RL</option></select></label>
+<div id="roles"></div>
+<details id="features"><summary>Input features</summary><div id="checks"></div></details>
+<p id="note"></p><label>Algorithm<select id="method"></select></label><div id="explain"></div>
+<details><summary>Experiment settings</summary><label>Source share (%)<input id="share" type="number" min="20" max="65" value="40"></label><label>Random seed<input id="seed" type="number" min="1" max="99999" value="42"></label><label id="shuffleLabel"><input type="checkbox" id="shuffle"> Shuffle before splitting</label><p>Keep the original order for drift and time-series data. The first block is the source.</p></details>
+<button id="run">Run experiment &nbsp; →</button><button id="batch">Compare algorithms</button><div id="error" role="alert"></div></div></aside>
+<section id="results" aria-live="polite"></section></div></div>
+<section id="manual" hidden></section>
+<footer>QRL Lab &nbsp; / &nbsp; Offline research prototype &nbsp; · &nbsp; Statevector simulation &nbsp; · &nbsp; No network requests</footer></main>
+<dialog id="modal"><button id="close">Close ×</button><div id="content"></div></dialog>
+<script src="engine.js"></script><script src="app.js"></script></body></html>
